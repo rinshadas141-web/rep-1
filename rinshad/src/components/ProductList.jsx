@@ -1,15 +1,21 @@
 import ProductCard from "./ProductCard";
 
-function ProductList({ products, onAddToCart }) {
+function ProductList({ products }) {
   return (
     <div className="product-grid">
-      {products.map((product) => (
-        <ProductCard
-          key={product.id}
-          product={product}
-          onAddToCart={onAddToCart}
-        />
-      ))}
+      {products.length === 0 ? (
+        <div className="no-products">
+          <h2>No products found</h2>
+          <p>Try adjusting your search or category filter.</p>
+        </div>
+      ) : (
+        products.map((product) => (
+          <ProductCard
+            key={product.id}
+            product={product}
+          />
+        ))
+      )}
     </div>
   );
 }
